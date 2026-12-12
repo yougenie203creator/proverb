@@ -90,7 +90,7 @@ module.exports = async function handler(req, res) {
         systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
         contents: [{ role: "user", parts: [{ text: "속담/관용구: " + phrase }] }],
         generationConfig: {
-          maxOutputTokens: 250,
+          maxOutputTokens: 1024,
           temperature: 0.6,
           responseMimeType: "application/json",
           responseSchema: {
