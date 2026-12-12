@@ -98,7 +98,7 @@ module.exports = async function handler(req, res) {
             properties: { meaning: { type: "STRING" }, example: { type: "STRING" } },
             required: ["meaning", "example"]
           },
-          thinkingConfig: { thinkingBudget: 0 } // 생각 토큰 끔 (JSON 잘림 방지)
+          thinkingConfig: { thinkingLevel: "Minimal" } // 생각 최소화 (3 계열)
         }
       }),
       signal: controller.signal
