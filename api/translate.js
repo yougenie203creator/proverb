@@ -108,10 +108,15 @@ module.exports = async function handler(req, res) {
       return res.status(429).json({ error: "rate_limit" });
     }
     // 그 밖의 Gemini 오류는 502 (키 값은 로그에 남기지 않아요)
-    if (!geminiRes.ok) {
-      console.error("Gemini 오류 상태 코드:", geminiRes.status);
-      return res.status(502).json({ error: "upstream_error" });
-    }
+   if (!geminiRes.ok) {
+  const detail = await geminiRes.text();
+  console.error("Gemini 오류:", geminiRes.status, detail.slice(0, 500));
+  return res.status(502).json({
+    error: "upstream_error",
+    status: geminiRes.status,
+    detail: detail.slice(0, 300)
+  });
+}
 
     const data = await geminiRes.json();
     const parts = data && data.candidates && data.candidates[0] &&
