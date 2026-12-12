@@ -17,7 +17,7 @@
 const API_KEY_IN_CODE = "";
 
 const GEMINI_URL =
-  "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent";
+  "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent";
 const MAX_LEN = 30;       // 속담 최대 글자 수
 const TIMEOUT_MS = 9000;  // Gemini 응답을 기다리는 최대 시간 (9초)
 
