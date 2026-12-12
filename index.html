@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <!-- interactive-widget=resizes-content : 모바일 키보드가 올라오면 화면 크기를 키보드 위쪽까지만으로 줄여 줘요 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content" />
+  <title>몽글몽글 속담 통역사</title>
+
+  <!--
+    [글꼴] Google Fonts(Jua)를 비동기로 불러와요.
+    학교 네트워크에서 막혀 있어도 앱은 멈추지 않고 기본 글꼴로 바뀌어요.
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" media="print" onload="this.media='all'"
+        href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" />
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" />
+  </noscript>
+
+  <!-- 디자인 파일 연결 -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <main class="app">
+
+    <!-- ===== 상단 영역 ===== -->
+    <header class="top">
+      <h1>🫧 몽글몽글 속담 통역사 🫧</h1>
+      <p class="sub">어려운 속담을 쉬운 말로 바꿔 줘요</p>
+
+      <!-- 예시 속담 칩: 누르면 아래 입력창에 채워져요 -->
+      <div class="chips" aria-label="예시 속담">
+        <button type="button" class="chip">식은 죽 먹기</button>
+        <button type="button" class="chip">낮말은 새가 듣고 밤말은 쥐가 듣는다</button>
+        <button type="button" class="chip">백지장도 맞들면 낫다</button>
+      </div>
+    </header>
+
+    <!-- ===== 중앙 대화 영역 (새 말풍선을 화면 낭독기가 읽어 줘요) ===== -->
+    <section class="chat" id="chat" role="log" aria-live="polite" aria-label="대화 내용"></section>
+
+    <!-- ===== 하단 입력 바 ===== -->
+    <form class="bottom" id="form" autocomplete="off">
+      <div class="hint-row">
+        <span>이름 같은 개인정보는 쓰지 마세요</span>
+        <span id="count" aria-live="off">0/30</span>
+      </div>
+      <div class="row">
+        <label for="phrase" class="sr-only">뜻이 궁금한 속담이나 관용구</label>
+        <input id="phrase" type="text" maxlength="30"
+               placeholder="속담이나 관용구를 적어 보세요"
+               aria-label="뜻이 궁금한 속담이나 관용구" />
+        <button type="submit" class="send" id="send" aria-label="뜻 알려주세요">뜻 알려주세요!</button>
+      </div>
+    </form>
+  </main>
+
+  <!-- 동작 파일 연결 (defer: 화면을 다 읽은 뒤에 실행) -->
+  <script src="script.js" defer></script>
+</body>
+</html>
