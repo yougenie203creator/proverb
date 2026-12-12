@@ -98,7 +98,6 @@ module.exports = async function handler(req, res) {
             properties: { meaning: { type: "STRING" }, example: { type: "STRING" } },
             required: ["meaning", "example"]
           },
-          thinkingConfig: { thinkingLevel: "Minimal" } // 생각 최소화 (3 계열)
         }
       }),
       signal: controller.signal
